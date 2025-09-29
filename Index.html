@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Acceso - Horarios y Asistencias</title>
+  <style>
+    :root{
+      --max-width:1100px;
+      --accent:#0b78d1;
+      --muted:#6b7280;
+      --bg:#f7fafc;
+      --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:var(--bg); color:#111}
+    .container{max-width:var(--max-width); margin:48px auto; padding:20px}
+
+    /* HERO */
+    .hero{display:flex; gap:24px; align-items:stretch; background:var(--card); border-radius:12px; padding:28px; box-shadow:0 6px 20px rgba(12,18,30,0.06)}
+    .hero > div{flex:1}
+    .hero .texto{display:flex; align-items:center; padding:18px}
+    .hero h1{font-size:clamp(22px,4.6vw,42px); margin:0 0 8px 0; line-height:1.05}
+    .hero p{margin:0; color:var(--muted); font-size:16px}
+    .hero .imagen{display:flex; align-items:center; justify-content:center; padding:18px}
+    .hero .imagen img{width:100%; height:100%; object-fit:cover; border-radius:8px; max-height:260px}
+
+    /* Linea de pasos */
+    .timeline{margin-top:200px; position:relative; padding-left:36px}
+    .timeline::before{content:""; position:absolute; left:18px; top:0; bottom:0; width:4px; background:linear-gradient(180deg,var(--accent), #4fb3ff); border-radius:4px; transform-origin:center;}
+    .step{position:relative; margin:250px 0 36px 12px; opacity:0; transform:translateY(12px); transition:all 4500ms cubic-bezier(.2,.9,.3,1)}
+    .step.visible{opacity:1; transform:none}
+    .step .bullet{position:absolute; left:-44px; top:0; width:44px; height:44px; border-radius:50%; background:#fff; border:4px solid var(--accent); display:flex; align-items:center; justify-content:center; font-weight:700}
+    .step h3{margin:0 0 6px 0; font-size:60px}
+    .step .meta{font-size:35px; color:var(--muted); margin-bottom:8px}
+    .step p{margin:0; color:#222; line-height:1.45}
+
+
+    .muted{color:var(--muted)}
+    
+
+    .enlace {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 35px; 
+
+    }
+    .enlace:hover {
+    color: var(--accent); 
+    }
+
+    
+    nav{ display: flex; flex-direction: column;}
+
+    nav>a{text-decoration: none; color: #0b78d1;}
+
+    .menu-btn{ background: none; border: none; padding: none;}
+
+    .menu-btn>img{width: 40px;}
+
+
+  /* Transición para nav */
+  nav {
+    max-height: 500px;       
+    opacity: 1;
+    overflow: hidden;
+    transition: max-height 0.6s ease, opacity 0.4s ease;
+    background-color: #f7fafc;
+  }
+
+  /* Estado oculto */
+  nav.escondido {
+    max-height: 0;           
+    opacity: 0;              
+  }
+
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{flex-direction:column}
+      .hero .imagen img{max-height:360px}
+      .timeline{padding-left:18px}
+      .timeline::before{left:8px}
+      .step{margin-left:6px}
+      .step .bullet{left:-52px}
+      .menu-btn>img{width: 40px;}
+    }
+  </style>
+</head>
+<body>
+
+  
+  <header>
+    <button class="menu-btn" id="btn-menu"><img src="https://imgs.search.brave.com/meaAG9KuuWBnurxRHakHRtQ0aJj1PvJPREUwzdSN2d8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9iLnRo/dW1icy5yZWRkaXRt/ZWRpYS5jb20vWFR2/ZC1ocFlhWGM5WW9V/RHVlVmRvZ3B2aDhr/eHNHaGo0RERQR1Zo/anpaRS5qcGc" alt=""></button>
+    <nav class="escondido" id="nav-escondido">
+      <a href="https://www.oclock.com.ar/login.php?but2=Ingresar+%C2%BB&area=Docente&id_area=1"> Iniciar Sesion</a>
+      <a href="https://wa.me/5493777506467?text=Hola,%20quiero%20registrar%20mi%20huella" target="_blank">Solicitar registro de huella</a>
+    </nav>
+  </header>
+
+
+  <main>
+
+
+    <div class="container">
+    <div class="hero">
+      <div class="texto">
+        <div>
+          <h1>Bienvenido/a — Acceso a Horarios y Control de Asistencia</h1>
+          <p>Con el objetivo de optimizar nuestro servicio y garantizar la calidad de nuestra labor, todo el personal deberá registrar su asistencia mediante un reloj biométrico. Esto permitirá agilizar procesos administrativos y automatizar la gestión de la información. Para continuar, complete el formulario con sus datos y horarios.</p>
+        </div>
+      </div>
+      <div class="imagen">
+        <img src="/Imgenes/Captura de pantalla 2025-09-28 194053.png" width="400" height="400px">
+      </div>
+    </div>
+
+    <!-- LINEA DE PASOS -->
+    <section class="timeline" aria-label="Pasos para completar el registro">
+
+      <article class="step" id="step-1">
+        <div class="bullet"><img src="/Imgenes/Captura de pantalla 2025-09-28 193928.png" alt="" width="50px"></div>
+        <h3>Paso N° 1: Completar Formulario</h3>
+        <div ><a class="enlace" href="https://www.oclock.com.ar/login.php?but2=Ingresar+%C2%BB&area=Docente&id_area=1">Debe completar sus datos</a></div>
+        <p>Complete el formulario con sus datos de contacto, las materias a su cargo y los horarios correspondientes. Verifique toda la información antes de guardar, ya que los registros de asistencia se tomarán en base a esos datos.</p>
+      </article>
+
+      <article class="step" id="step-2">
+        <div class="bullet"><img src="/Imgenes/Captura de pantalla 2025-09-28 193952.png" alt="" width="50px"></div>
+        <h3>Paso N° 2: Solicitar registro de huella en reloj</h3>
+        <div class="meta muted">Enrolamiento de nueva huella</div>
+        <p>Si es docente o personal nuevo, solicite el alta y enrolamiento de huella en el reloj biométrico al Whatsapp <a href="https://wa.me/5493777506467?text=Hola,%20quiero%20registrar%20mi%20huella" target="_blank"><strong>3777-506467</strong></a>. Si ya fue registrado con anterioridad, no es necesario volver a hacerlo.</p>
+      </article>
+
+      <article class="step" id="step-3">
+        <div class="bullet"><img src="/Imgenes/Captura de pantalla 2025-09-28 194006.png" alt="" width="50px"></div>
+        <h3>Paso N° 3: Registrar Entrada y Salida por materia o función</h3>
+        <div class="meta muted">Marca por cada materia/función</div>
+        <p>Para un registro óptimo, marque Entrada y Salida por cada materia o función que desempeñe. Si no lo hace, el reporte de asistencias reflejará la omisión.</p>
+      </article>
+
+    </section>
+  </div>
+
+
+  </main>
+  
+
+  <script>
+
+    const botonMenu = document.getElementById('btn-menu')
+    const navegador = document.getElementById('nav-escondido')
+      botonMenu.addEventListener('click', () => {
+        navegador.classList.toggle('escondido');
+      });
+
+    // Aparición por scroll usando IntersectionObserver
+    const steps = document.querySelectorAll('.step');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, {threshold: 0.18});
+
+    steps.forEach(s => io.observe(s));
+
+    (function fillLineOnScroll(){
+      const line = document.querySelector('.timeline::before'); 
+    })();
+  </script>
+</body>
+</html>
